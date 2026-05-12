@@ -1,0 +1,57 @@
+#!/bin/bash
+# OJ Simpson - Cuts the head off the desktop environment instantaneously.
+# "If the glove don't fit, you must acquit... but the head's coming off anyway."
+
+# Set strict mode for better error handling
+set -e
+
+# Requirement to be run as root
+if [[ $EUID -ne 0 ]]; then
+   echo "🚫 ERROR: This 'execution' requires absolute power (root/sudo)." >&2
+   echo "   You can't jump the fence without the Juice." >&2
+   exit 1
+fi
+
+# Randomized Acquit Messages
+acquit_msgs=(
+    "⚖️ If the glove don't fit, you must acquit. Reattaching the head..."
+    "🏁 The chase is over. Returning to the scene of the crime."
+    "📺 Live from the courtroom: The GUI has been exonerated!"
+    "👔 Suit up, the Juice is back in town."
+    "🍊 Squeezing the Juice back into the system."
+)
+
+# Randomized Execution Messages
+kill_msgs=(
+    "🔪 The Juice is loose. Cutting the head off..."
+    "🏃‍♂️ The White Bronco is in full throttle. Goodbye, GUI."
+    "🧤 If the glove don't fit, this desktop environment must quit."
+    "🔪 Slice and dice. The GUI is no more."
+    "⚖️ Justice is served... but your session isn't."
+    "🤫 Shhh... no more witnesses. Killing the desktop."
+)
+
+if [[ "$1" == "--aquit" ]]; then
+    echo "${acquit_msgs[$RANDOM % ${#acquit_msgs[@]}]}"
+    if systemctl start display-manager; then
+        echo "✅ The Juice is back on the loose."
+    else
+        echo "❌ ERROR: Failed to reattach the head. The glove is stuck!" >&2
+        exit 1
+    fi
+    exit 0
+fi
+
+echo "${kill_msgs[$RANDOM % ${#kill_msgs[@]}]}"
+
+# Attempt to stop the display manager
+if ! systemctl stop display-manager; then
+    echo "⚠️ Warning: Display manager didn't go down easy. Forcing the issue..." >&2
+fi
+
+# Kill remaining X/session processes for maximum speed
+pkill -9 xfce4-session 2>/dev/null || true
+pkill -9 Xorg 2>/dev/null || true
+pkill -9 wayland 2>/dev/null || true
+
+echo "🏁 Case closed. The head is off."
