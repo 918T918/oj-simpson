@@ -1,11 +1,62 @@
 #!/bin/bash
-# OJ Simpson - Cuts the head off the desktop environment instantaneously.
+# OJ Simpson v1.95 - The Trial of your Desktop Environment
 # "If the glove don't fit, you must acquit... but the head's coming off anyway."
 
-# Set strict mode for better error handling
-set -e
+VERSION="1.95"
 
-# Requirement to be run as root
+BANNER="
+   ██████╗      ██╗     ███████╗██╗███╗   ███╗██████╗ ███████╗ ██████╗ ███╗   ██╗
+  ██╔═══██╗     ██║     ██╔════╝██║████╗ ████║██╔══██╗██╔════╝██╔═══██╗████╗  ██║
+  ██║   ██║     ██║     ███████╗██║██╔████╔██║██████╔╝███████╗██║   ██║██╔██╗ ██║
+  ██║   ██║██   ██║     ╚════██║██║██║╚██╔╝██║██╔═══╝ ╚════██║██║   ██║██║╚██╗██║
+  ╚██████╔╝╚█████╔╝     ███████║██║██║ ╚═╝ ██║██║     ███████║╚██████╔╝██║ ╚████║
+   ╚═════╝  ╚════╝      ╚══════╝╚═╝╚═╝     ╚═╝╚═╝     ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝ v$VERSION
+"
+
+# --- Functions ---
+
+show_help() {
+    echo -e "$BANNER"
+    echo -e "USAGE:"
+    echo "  sudo oj-simpson          - Cuts the head off the desktop environment."
+    echo "  sudo oj-simpson --aquit  - Reattaches the head (Restarts GUI)."
+    echo ""
+    echo "FLAGS:"
+    echo "  -h, --help      Examine the evidence (this menu)."
+    echo "  -v, --version   View the version information."
+    echo "  --aquit         Instruct the jury to restart the display manager."
+    echo ""
+    echo "EXAMPLES:"
+    echo "  # Make a run for it:"
+    echo "  sudo oj-simpson"
+    echo ""
+    echo "  # When the verdict is in:"
+    echo "  sudo oj-simpson --aquit"
+    echo ""
+    echo "CREDITS:"
+    echo "  Inspiration: O.J. Simpson, The Glove, Johnnie Cochran"
+    echo "LICENSE:"
+    echo "  CC-BY-SA-4.0 (Attribution required to me and the Dream Team)"
+}
+
+show_version() {
+    echo "OJ-SIMPSON Version $VERSION"
+}
+
+# --- Flag Handling ---
+
+case "$1" in
+    -h|--help)
+        show_help
+        exit 0
+        ;;
+    -v|--version)
+        show_version
+        exit 0
+        ;;
+esac
+
+# Requirement to be run as root for operational flags
 if [[ $EUID -ne 0 ]]; then
    echo "🚫 ERROR: This 'execution' requires absolute power (root/sudo)." >&2
    echo "   You can't jump the fence without the Juice." >&2
